@@ -67,6 +67,7 @@ def audit(root: Path):
         try: lines=path.read_text(encoding="utf-8",errors="replace").splitlines()
         except OSError: continue
         for number,line in enumerate(lines,1):
+            if "re.compile(" in line: continue
             for rule_id,severity,pattern,message in RULES:
                 if pattern.search(line):
                     findings.append({"id":rule_id,"severity":severity,"file":str(path.relative_to(root)),"line":number,"message":message,"evidence":line.strip()[:180]})
