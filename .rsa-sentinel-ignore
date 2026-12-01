@@ -1,0 +1,2 @@
+# The tests deliberately contain insecure examples to verify detection behavior.
+tests/*
